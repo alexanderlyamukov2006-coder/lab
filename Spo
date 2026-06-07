@@ -1,0 +1,32 @@
+#include <iostream>
+#include <windows.h>
+#include <thread>
+#include <chrono>
+
+using namespace std;
+
+int main() {
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    system("cls");
+    cout << "\n\n\n\n\n\n\n";
+
+    for (int i = 0; i < 30; i++) {
+        // Меняем цвет
+        SetConsoleTextAttribute(hConsole, i % 14 + 1);
+
+        // Большими буквами
+        cout << "\t\t   ************************\n";
+        cout << "\t\t   *                      *\n";
+        cout << "\t\t   *   YOU ARE WINNER !    *\n";
+        cout << "\t\t   *                      *\n";
+        cout << "\t\t   ************************\n";
+
+        // Ждём и очищаем экран
+        this_thread::sleep_for(chrono::milliseconds(350));
+        system("cls");
+        cout << "\n\n\n\n\n\n\n";
+    }
+
+    return 0;
+}
