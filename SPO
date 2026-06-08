@@ -1,0 +1,28 @@
+#include <iostream>
+#include <thread>
+#include <chrono>
+
+using namespace std;
+
+int main() {
+    while (true) {
+        system("clear");
+        
+        int colors[] = {31, 33, 32, 35, 36, 34, 37};
+        
+        for (int i = 0; i < 7; i++) {
+            cout << "\033[" << colors[i] << "m";
+            cout << "\n\n\n\n\n\n\n";
+            cout << "\t\t   ************************\n";
+            cout << "\t\t   *                      *\n";
+            cout << "\t\t   *   YOU ARE WINNER !    *\n";
+            cout << "\t\t   *                      *\n";
+            cout << "\t\t   ************************\n";
+            cout << "\033[0m";
+            this_thread::sleep_for(chrono::milliseconds(300));
+            system("clear");
+        }
+    }
+    
+    return 0;
+}
